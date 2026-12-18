@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# fetch_pack 包装器:用项目自带 .venv 运行 fetch_pack.py
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ ! -x "$DIR/.venv/bin/python" ]]; then
+  echo "缺少 Python 环境,请先运行: $DIR/install.sh" >&2
+  exit 1
+fi
+exec "$DIR/.venv/bin/python" "$DIR/fetch_pack.py" "$@"
